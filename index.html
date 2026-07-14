@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sapir Elad — Data Scientist & AI Engineer</title>
+<meta name="description" content="Sapir Elad — Data Scientist & AI Engineer specializing in healthcare ML, LLM pipelines, and applied deep learning." />
+<style>
+  :root{
+    --bg:#0b0e14;
+    --bg-elev:#11151f;
+    --text:#eef1f7;
+    --text-dim:#9aa4b8;
+    --accent:#7c9dff;
+    --accent-2:#8ef0c2;
+    --border:rgba(255,255,255,0.08);
+    --card:rgba(255,255,255,0.03);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7f8fc;
+      --bg-elev:#ffffff;
+      --text:#12141c;
+      --text-dim:#565f75;
+      --accent:#3b5fe0;
+      --accent-2:#0f9d68;
+      --border:rgba(10,15,30,0.08);
+      --card:rgba(10,15,30,0.02);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(12px);
+    background:color-mix(in srgb, var(--bg) 75%, transparent);
+    border-bottom:1px solid var(--border);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1080px;margin:0 auto;}
+  .logo{font-weight:700;font-size:1.05rem;letter-spacing:-0.02em;}
+  .navlinks{display:flex;gap:28px;font-size:0.92rem;color:var(--text-dim);}
+  .navlinks a:hover{color:var(--text);}
+  .navlinks{display:none;}
+  @media(min-width:720px){.navlinks{display:flex;}}
+  .cta-btn{
+    padding:9px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#08101e;font-weight:600;font-size:0.88rem;
+    box-shadow:0 4px 20px -6px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;
+    background:radial-gradient(60% 60% at 30% 20%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
+               radial-gradient(50% 50% at 80% 10%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 70%);
+    filter:blur(10px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.8rem;color:var(--accent-2);
+    background:var(--card);border:1px solid var(--border);
+    padding:6px 14px;border-radius:999px;margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent-2) 25%, transparent);}
+  h1{
+    font-size:clamp(2.2rem,5.5vw,3.6rem);
+    font-weight:800;letter-spacing:-0.03em;
+    max-width:780px;
+  }
+  h1 .grad{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{
+    margin-top:20px;max-width:620px;
+    font-size:1.08rem;color:var(--text-dim);
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap;}
+  .btn-primary{
+    padding:13px 26px;border-radius:12px;font-weight:600;font-size:0.95rem;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#08101e;
+    box-shadow:0 8px 30px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-secondary{
+    padding:13px 26px;border-radius:12px;font-weight:600;font-size:0.95rem;
+    border:1px solid var(--border);background:var(--card);
+    transition:border-color .15s ease;
+  }
+  .btn-secondary:hover{border-color:color-mix(in srgb, var(--accent) 50%, var(--border));}
+
+  .stats{
+    margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;
+    max-width:640px;
+  }
+  .stat{background:var(--bg-elev);padding:20px 16px;text-align:center;}
+  .stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--accent);}
+  .stat span{font-size:0.8rem;color:var(--text-dim);}
+
+  /* Sections */
+  section{padding:88px 0;}
+  .section-head{margin-bottom:44px;}
+  .kicker{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);}
+  h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-0.02em;margin-top:10px;}
+  .section-sub{color:var(--text-dim);margin-top:10px;max-width:560px;}
+
+  .grid{display:grid;gap:20px;}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+  .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));}
+
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;transition:transform .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb, var(--accent) 45%, var(--border));}
+  .card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;}
+  .card p{color:var(--text-dim);font-size:0.92rem;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .tag{
+    font-size:0.74rem;padding:4px 10px;border-radius:999px;
+    background:color-mix(in srgb, var(--accent) 12%, transparent);
+    color:var(--accent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .card-link{display:inline-block;margin-top:16px;font-size:0.85rem;font-weight:600;color:var(--accent);}
+
+  .badge-featured{
+    position:absolute;top:16px;right:16px;
+    font-size:0.7rem;font-weight:700;color:#08101e;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    padding:4px 10px;border-radius:999px;
+  }
+  .card.featured{position:relative;border-color:color-mix(in srgb, var(--accent-2) 40%, var(--border));}
+
+  .skills-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .skill-cat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;}
+  .skill-cat h4{font-size:0.82rem;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+  .skill-cat p{font-size:0.92rem;color:var(--text);}
+
+  footer{
+    border-top:1px solid var(--border);padding:56px 0 40px;
+  }
+  .footer-inner{display:flex;flex-direction:column;gap:24px;align-items:flex-start;}
+  @media(min-width:720px){.footer-inner{flex-direction:row;justify-content:space-between;align-items:center;}}
+  .footer-links{display:flex;gap:20px;font-size:0.9rem;}
+  .footer-links a{color:var(--text-dim);}
+  .footer-links a:hover{color:var(--accent);}
+  .copyright{font-size:0.82rem;color:var(--text-dim);margin-top:6px;}
+
+  .cta-band{
+    text-align:center;background:var(--bg-elev);border:1px solid var(--border);
+    border-radius:24px;padding:64px 32px;
+  }
+  .cta-band h2{margin-top:0;}
+  .cta-band .btn-primary{margin-top:28px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Sapir Elad</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="cta-btn" href="#contact">Get in touch</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> Open to new opportunities</div>
+      <h1>Turning data into <span class="grad">clinical &amp; business decisions</span> that matter.</h1>
+      <p class="lede">
+        Data Scientist &amp; AI Engineer building machine learning systems for healthcare and real-world
+        decision making — from deep learning on medical imaging to production LLM pipelines.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#projects">View my work</a>
+        <a class="btn-secondary" href="#contact">Let's talk</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>#1</b><span>Base44 AI Competition, Israel</span></div>
+        <div class="stat"><b>96%</b><span>Accuracy, MRI staging model</span></div>
+        <div class="stat"><b>4</b><span>Shipped ML/NLP projects</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">About</div>
+        <h2>Data science with a healthcare focus</h2>
+        <p class="section-sub">
+          M.Sc. Data Science student at HIT (Holon Institute of Technology), currently working as a
+          Data Analyst at <strong>PassportCard</strong>, building AI agents and LLM pipelines on Databricks.
+        </p>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>🎓 Education</h3>
+          <p>M.Sc. Data Science @ HIT (Holon Institute of Technology).</p>
+        </div>
+        <div class="card">
+          <h3>💼 Current Role</h3>
+          <p>Data Analyst @ PassportCard — building AI agents and LLM pipelines on Databricks.</p>
+        </div>
+        <div class="card">
+          <h3>🏆 Recognition</h3>
+          <p>1st place out of 100 applicants in Israel's national Base44 AI Competition for a clinical flare-up prediction platform.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Projects</div>
+        <h2>Selected work</h2>
+        <p class="section-sub">A mix of healthcare AI, NLP, and classical machine learning projects.</p>
+      </div>
+      <div class="grid cols-2">
+        <div class="card featured">
+          <span class="badge-featured">Featured</span>
+          <h3>Alzheimer MRI Classification</h3>
+          <p>CNN-based classification of Alzheimer's disease severity from brain MRI scans — 2D slices (SmallCNN vs ResNet-18) and 3D volumetric scans (custom 3D CNN vs MedicalNet). Built with PyTorch, achieving ~96% balanced accuracy on 4-class staging.</p>
+          <div class="tag-row"><span class="tag">PyTorch</span><span class="tag">CNN</span><span class="tag">Medical Imaging</span></div>
+          <a class="card-link" href="https://github.com/sapirelad/alzheimer-mri-classification" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="card">
+          <h3>Image Processing Final Project</h3>
+          <p>Medical image processing techniques applied to biomedical imaging data — filtering, segmentation, and feature extraction.</p>
+          <div class="tag-row"><span class="tag">Image Processing</span><span class="tag">Segmentation</span></div>
+          <a class="card-link" href="https://github.com/sapirelad/image-processing-final-project" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="card">
+          <h3>Reddit Chronic Disease Sentiment</h3>
+          <p>End-to-end NLP pipeline mining Reddit posts from arthritis communities — topic classification, VADER + TextBlob sentiment scoring, and a Logistic Regression classifier achieving 96% accuracy on binary sentiment detection.</p>
+          <div class="tag-row"><span class="tag">NLP</span><span class="tag">Sentiment Analysis</span></div>
+          <a class="card-link" href="https://github.com/sapirelad/reddit-chronic-disease-sentiment" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="card">
+          <h3>IEEE Fraud Detection</h3>
+          <p>Full ML pipeline on the IEEE-CIS Kaggle dataset — EDA, feature engineering (frequency encoding, aggregations, time features), and gradient boosting models (XGBoost, LightGBM) for credit card fraud detection under severe class imbalance.</p>
+          <div class="tag-row"><span class="tag">XGBoost</span><span class="tag">LightGBM</span></div>
+          <a class="card-link" href="https://github.com/sapirelad/ieee-fraud-detection" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Skills</div>
+        <h2>Tools &amp; technologies</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cat"><h4>Languages</h4><p>Python, SQL</p></div>
+        <div class="skill-cat"><h4>ML &amp; DL</h4><p>PyTorch, scikit-learn, XGBoost, LightGBM, Hugging Face</p></div>
+        <div class="skill-cat"><h4>NLP</h4><p>NLTK, TextBlob, VADER, spaCy, LangChain</p></div>
+        <div class="skill-cat"><h4>Data</h4><p>pandas, numpy, Spark (Databricks)</p></div>
+        <div class="skill-cat"><h4>Visualization</h4><p>matplotlib, seaborn, Plotly</p></div>
+        <div class="skill-cat"><h4>Cloud &amp; MLOps</h4><p>Databricks, Azure, MLflow</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="kicker">Contact</div>
+        <h2>Let's build something data-driven together</h2>
+        <p class="section-sub" style="margin:14px auto 0;">
+          Open to conversations about data science roles, healthcare AI collaborations, or interesting problems.
+        </p>
+        <a class="btn-primary" href="mailto:sapirrelad@gmail.com">sapirrelad@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo">Sapir Elad</div>
+      <div class="copyright">Data Scientist &amp; AI Engineer</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/sapirelad" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/sapir-elad" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:sapirrelad@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
